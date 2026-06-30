@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 3 — Open for Business · Your License, Your Empire</title>
+</head>
+<body style="margin:0;background:#f4f3f0;">
+
+<!-- ============================================================= -->
+<!--  TEACHABLE INSTRUCTIONS                                       -->
+<!--  Open your lesson > add a "Code" / Custom HTML block, then    -->
+<!--  copy EVERYTHING between the two markers below into it.       -->
+<!--  (Do NOT copy the <!DOCTYPE>, <html>, <head> or <body> tags.) -->
+<!-- ============================================================= -->
+
+<!-- ========================== PASTE START ========================== -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,900;1,500;1,600;1,700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+.yle{
+  --gold:#C8A150;--gold-light:#E4C67E;--gold-deep:#9A7322;
+  --bg:#0C0C0E;--panel:#16161A;--panel-2:#1B1B21;--hair:rgba(255,255,255,.09);
+  --text:#EDEAE3;--muted:#9C988D;--faint:#6E6B63;--white:#FFFFFF;
+  --teal:#3FC7B4;--violet:#9A86F0;--coral:#F0796B;--pink:#E8729F;--sky:#56AEDE;--amber:#E8B24C;--sage:#4FCB93;
+  background:var(--bg);color:var(--text);
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  font-size:18px;line-height:1.82;font-weight:400;-webkit-font-smoothing:antialiased;
+  max-width:880px;width:100%;margin:0 auto;border-radius:22px;overflow:hidden;
+  text-align:left;letter-spacing:.002em;
+}
+.yle *,.yle *::before,.yle *::after{box-sizing:border-box;margin:0;padding:0}
+.yle button{font:inherit;background:none;border:none;color:inherit;cursor:pointer;letter-spacing:inherit}
+.yle a{color:inherit;text-decoration:none}
+.yle ::selection{background:rgba(200,161,80,.3);color:#fff}
+
+.yle-body{padding:6px 44px 76px}
+.yle-read{max-width:660px;margin:0 auto}
+
+.yle-anim .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.6,.2,1),transform .7s cubic-bezier(.2,.6,.2,1)}
+.yle-anim .reveal.visible{opacity:1;transform:none}
+.yle-shown .reveal{opacity:1!important;transform:none!important;transition:none!important}
+.yle-shown .ring-card,.yle-shown .step-dcard,.yle-shown .infra-card,.yle-shown .bank-card{opacity:1!important;transform:none!important;transition:none!important}
+
+/* HERO */
+.yle-hero{position:relative;overflow:hidden}
+.yle-hero-bg{position:absolute;inset:0;background:repeating-linear-gradient(135deg,#141419 0,#141419 13px,#191920 13px,#191920 26px)}
+.yle-hero-grad{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 0%,rgba(200,161,80,.16),transparent 60%),linear-gradient(180deg,rgba(12,12,14,.55) 0%,rgba(12,12,14,.78) 55%,rgba(12,12,14,.97) 100%)}
+.yle-hero-inner{position:relative;z-index:2;padding:86px 40px 78px;text-align:center}
+.cover-eyebrow{font-size:11px;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin-bottom:42px}
+.cover-title-main{font-family:'Playfair Display',serif;font-size:54px;font-weight:900;color:#fff;line-height:1.02;display:block;letter-spacing:-.01em}
+.cover-title-gold{font-family:'Playfair Display',serif;font-size:54px;font-weight:600;font-style:italic;color:var(--gold-light);line-height:1.1;display:block}
+.cover-rule{width:54px;height:1px;background:var(--gold);margin:30px auto}
+.cover-chapter-label{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.cover-chapter-title{font-family:'Playfair Display',serif;font-size:30px;font-weight:600;color:#fff;line-height:1.25;margin-bottom:28px}
+.cover-quote{font-family:'Playfair Display',serif;font-style:italic;font-size:18px;color:var(--gold-light);max-width:540px;margin:0 auto 34px;line-height:1.6;padding:20px 0;border-top:1px solid rgba(200,161,80,.28);border-bottom:1px solid rgba(200,161,80,.28)}
+.cover-byline{font-size:12px;color:var(--faint);letter-spacing:.08em}
+
+/* SECTION DIVIDER */
+.yle-sec{display:flex;align-items:baseline;gap:16px;margin:78px 0 26px}
+.yle-sec-idx{font-family:'Playfair Display',serif;font-size:16px;font-style:italic;color:var(--gold);flex-shrink:0}
+.yle-sec-label{font-size:11.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);white-space:nowrap;flex-shrink:0}
+.yle-sec-line{flex:1;height:1px;background:linear-gradient(90deg,var(--hair),transparent)}
+
+/* TYPE */
+.yle h2{font-family:'Playfair Display',serif;font-size:33px;font-weight:700;color:#fff;line-height:1.18;margin-bottom:22px;letter-spacing:-.01em;text-wrap:balance}
+.yle h3{font-size:13px;font-weight:600;color:var(--gold);letter-spacing:.16em;text-transform:uppercase;margin:34px 0 12px}
+.yle p{margin-bottom:20px;color:var(--text);font-size:18px;line-height:1.82;text-wrap:pretty}
+.yle p strong{color:#fff;font-weight:600}
+.yle-lead{font-size:20px;color:#fff;line-height:1.7}
+
+.callout{border-left:2px solid var(--gold);padding:22px 26px;background:linear-gradient(135deg,rgba(200,161,80,.07),rgba(200,161,80,.02));border-radius:0 10px 10px 0;margin:34px 0;font-size:17px;color:var(--text);line-height:1.7}
+.callout strong{color:var(--gold);font-weight:600;display:block;margin-bottom:8px;font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+.warning-box{border-left:2px solid var(--coral);padding:22px 26px;background:rgba(240,121,107,.06);border-radius:0 10px 10px 0;margin:34px 0;font-size:16.5px;color:var(--text);line-height:1.7}
+.warning-box strong{color:var(--coral);font-weight:600;display:block;margin-bottom:8px;font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+.key-point{background:var(--panel);border:1px solid var(--hair);border-radius:14px;padding:30px 34px;margin:42px 0}
+.key-point p{color:var(--text);font-size:19px;font-weight:400;line-height:1.65;margin:0}
+.key-point p em{color:var(--gold-light);font-style:italic}
+
+ul.clist{list-style:none;margin:18px 0 26px}
+ul.clist li{padding:14px 0 14px 30px;position:relative;font-size:17px;color:var(--text);border-bottom:1px solid var(--hair);line-height:1.6}
+ul.clist li:last-child{border-bottom:none}
+ul.clist li strong{color:#fff;font-weight:600}
+ul.clist li::before{content:'';position:absolute;left:2px;top:24px;width:8px;height:1px;background:var(--gold)}
+
+.fig-label{font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:0 0 16px;display:flex;align-items:center;gap:12px}
+.fig-label::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(200,161,80,.3),transparent)}
+.fig-note{font-size:12px;color:var(--faint);margin-top:14px;line-height:1.55;font-style:italic}
+
+/* TEXAS BADGE */
+.tx-badge{background:var(--panel);border:1px solid rgba(200,161,80,.22);border-radius:16px;padding:24px 28px;margin:0 0 12px;display:flex;align-items:flex-start;gap:20px}
+.tx-mark{font-family:'Playfair Display',serif;font-style:italic;font-size:13px;color:var(--gold);border:1px solid rgba(200,161,80,.4);border-radius:8px;padding:8px 12px;flex-shrink:0;white-space:nowrap}
+.tx-label{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;font-weight:600}
+.tx-body{font-size:15px;color:var(--text);line-height:1.65}
+
+/* STAT RINGS */
+.stat-rings{background:var(--panel);border:1px solid var(--hair);border-radius:18px;padding:36px 28px;margin:8px 0 8px}
+.stat-rings-title{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:30px;text-align:center;font-weight:600}
+.rings-row{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.ring-card{display:flex;flex-direction:column;align-items:center;gap:12px}
+.yle-anim .ring-card{opacity:0;transform:scale(.92);transition:opacity .5s ease,transform .5s ease}
+.yle-anim .ring-card.animated{opacity:1;transform:none}
+.ring-outer{width:96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid var(--hair);position:relative}
+.ring-outer::after{content:'';position:absolute;inset:-2px;border-radius:50%;border:2px solid transparent}
+.ro1::after{border-top-color:var(--violet);border-right-color:var(--violet)}
+.ro2::after{border-top-color:var(--gold);border-right-color:var(--gold);border-bottom-color:var(--gold)}
+.ro3::after{border-top-color:var(--teal);border-right-color:var(--teal)}
+.ro4::after{border-top-color:var(--coral);border-right-color:var(--coral);border-bottom-color:var(--coral);border-left-color:var(--coral)}
+.ring-inner{text-align:center}
+.ring-pct{font-family:'Playfair Display',serif;font-size:21px;font-weight:900;line-height:1;display:block}
+.ring-unit{font-size:9px;color:var(--muted);display:block;margin-top:3px;letter-spacing:.04em}
+.ro1 .ring-pct{color:var(--violet)}.ro2 .ring-pct{color:var(--gold-light)}.ro3 .ring-pct{color:var(--teal)}.ro4 .ring-pct{color:var(--coral)}
+.ring-label{font-size:12px;font-weight:600;color:var(--text);text-align:center;line-height:1.4}
+.ring-sub{font-size:11px;color:var(--muted);text-align:center;line-height:1.45}
+.rings-source{font-size:11px;color:var(--faint);text-align:center;font-style:italic;margin-top:24px;padding-top:18px;border-top:1px solid var(--hair)}
+
+/* STEP TIMELINE */
+.step-timeline{background:var(--panel);border:1px solid var(--hair);border-radius:18px;padding:34px 28px;margin:8px 0 8px}
+.steps-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}
+.step-c{display:flex;flex-direction:column;align-items:center;gap:9px;position:relative}
+.step-c:not(:last-child)::after{content:'';position:absolute;top:23px;left:calc(50% + 24px);width:calc(100% - 16px);height:1px;background:linear-gradient(90deg,rgba(200,161,80,.35),rgba(200,161,80,.08))}
+.step-circle{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#0c0c0e;flex-shrink:0;z-index:1}
+.sc1{background:var(--violet)}.sc2{background:var(--gold)}.sc3{background:var(--teal)}.sc4{background:var(--coral)}
+.sc5{background:var(--pink)}.sc6{background:var(--sky)}.sc7{background:var(--amber)}.sc8{background:linear-gradient(135deg,var(--gold),var(--gold-light))}
+.step-clabel{font-size:11px;font-weight:600;color:var(--text);text-align:center;line-height:1.3}
+.step-csub{font-size:10px;color:var(--muted);text-align:center}
+.step-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid var(--hair);padding-top:24px;margin-top:8px}
+.step-dcard{background:rgba(255,255,255,.025);border-radius:11px;padding:18px;border:1px solid var(--hair)}
+.yle-anim .step-dcard{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.yle-anim .step-dcard.animated{opacity:1;transform:none}
+.sdc-num{font-size:10.5px;font-weight:600;letter-spacing:.08em;margin-bottom:8px}
+.n1{color:var(--violet)}.n2{color:var(--gold-light)}.n3{color:var(--teal)}.n4{color:var(--coral)}.n5{color:var(--pink)}.n6{color:var(--sky)}.n7{color:var(--amber)}.n8{color:var(--gold-light)}
+.sdc-title{font-size:14px;font-weight:700;color:#fff;margin-bottom:8px;line-height:1.3}
+.sdc-desc{font-size:12.5px;color:var(--muted);line-height:1.6;margin-bottom:12px}
+.sdc-cost{display:inline-block;font-size:11px;font-weight:600;padding:4px 12px;border-radius:20px;background:rgba(200,161,80,.13);color:var(--gold-light)}
+
+/* STATE BARS */
+.state-bars{background:var(--panel);border:1px solid var(--hair);border-radius:18px;padding:32px 28px;margin:8px 0 8px}
+.state-row{margin-bottom:22px}
+.state-row:last-child{margin-bottom:0}
+.state-meta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px;gap:10px}
+.state-name{font-size:13.5px;font-weight:600;color:var(--text)}
+.state-name em{font-style:italic;font-size:11px;color:var(--gold);margin-left:6px}
+.state-fee{font-family:'Playfair Display',serif;font-size:19px;font-weight:900}
+.state-track{height:11px;background:rgba(255,255,255,.05);border-radius:6px;overflow:hidden}
+.state-fill{height:100%;border-radius:6px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;width:0;transition:width 1.1s cubic-bezier(.3,.7,.2,1)}
+.sf-label{font-size:9px;font-weight:700;color:rgba(0,0,0,.7)}
+.state-note{font-size:11.5px;color:var(--muted);margin-top:7px;line-height:1.5}
+
+/* INFRA CARDS */
+.infra-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:8px 0 8px}
+.infra-card{background:var(--panel);border:1px solid var(--hair);border-radius:16px;overflow:hidden}
+.yle-anim .infra-card{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease}
+.yle-anim .infra-card.animated{opacity:1;transform:none}
+.infra-top{padding:18px 20px;display:flex;align-items:center;gap:16px}
+.it1{background:linear-gradient(135deg,rgba(154,134,240,.25),rgba(154,134,240,.06))}
+.it2{background:linear-gradient(135deg,rgba(200,161,80,.25),rgba(200,161,80,.06))}
+.it3{background:linear-gradient(135deg,rgba(63,199,180,.25),rgba(63,199,180,.06))}
+.it4{background:linear-gradient(135deg,rgba(240,121,107,.25),rgba(240,121,107,.06))}
+.infra-num{font-family:'Playfair Display',serif;font-size:30px;font-weight:900;line-height:1}
+.it1 .infra-num{color:var(--violet)}.it2 .infra-num{color:var(--gold-light)}.it3 .infra-num{color:var(--teal)}.it4 .infra-num{color:var(--coral)}
+.infra-label{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:3px}
+.infra-title{font-size:15px;font-weight:700;color:#fff}
+.infra-body{padding:16px 20px}
+.infra-items{list-style:none}
+.infra-items li{font-size:13px;color:var(--muted);padding:7px 0 7px 20px;position:relative;border-bottom:1px solid var(--hair);line-height:1.5}
+.infra-items li:last-child{border-bottom:none}
+.infra-items li::before{content:'';position:absolute;left:2px;top:15px;width:7px;height:7px;border-radius:50%;background:var(--gold);opacity:.7}
+
+/* BANK CARDS */
+.bank-cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px;margin:8px 0 8px}
+.bank-card{background:var(--panel);border:1px solid var(--hair);border-radius:14px;padding:22px 18px;position:relative;overflow:hidden}
+.yle-anim .bank-card{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.yle-anim .bank-card.animated{opacity:1;transform:none}
+.bank-card.featured{border-color:rgba(200,161,80,.4)}
+.bank-tag{position:absolute;top:0;right:0;background:var(--gold);color:#1a1407;font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 11px;border-radius:0 14px 0 9px}
+.bank-name{font-size:15px;font-weight:700;color:#fff;margin-bottom:4px;margin-top:6px}
+.bank-type{font-size:11px;color:var(--muted);margin-bottom:16px;display:block}
+.bank-fee{font-family:'Playfair Display',serif;font-size:27px;font-weight:900;margin-bottom:4px}
+.bank-card:nth-child(1) .bank-fee,.bank-card:nth-child(2) .bank-fee{color:var(--teal)}
+.bank-card:nth-child(3) .bank-fee{color:var(--gold-light)}
+.bank-card:nth-child(4) .bank-fee,.bank-card:nth-child(5) .bank-fee{color:var(--muted)}
+.bank-fee-label{font-size:11px;color:var(--muted);display:block;margin-bottom:16px}
+.bank-feature{font-size:12px;color:var(--muted);line-height:1.55;padding-top:14px;border-top:1px solid var(--hair)}
+
+/* CONTRACT CARDS */
+.contract-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:8px 0 8px}
+.contract-card{background:var(--panel);border:1px solid var(--hair);border-radius:16px;overflow:hidden}
+.contract-header{padding:20px 22px;border-bottom:1px solid var(--hair)}
+.ch1{background:linear-gradient(135deg,rgba(154,134,240,.18),transparent)}
+.ch2{background:linear-gradient(135deg,rgba(63,199,180,.18),transparent)}
+.contract-name{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;margin-bottom:5px;line-height:1.2}
+.ch1 .contract-name{color:var(--violet)}.ch2 .contract-name{color:var(--teal)}
+.contract-tagline{font-size:12px;color:var(--muted);line-height:1.4}
+.contract-body{padding:18px 22px}
+.contract-slabel{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:16px 0 8px;display:block;font-weight:600}
+.contract-slabel:first-child{margin-top:0}
+.contract-item{font-size:13px;color:var(--muted);padding:5px 0 5px 16px;position:relative;line-height:1.5}
+.contract-item::before{content:'';position:absolute;left:2px;top:13px;width:5px;height:1px;background:var(--gold)}
+
+/* CHECKLIST */
+.action-checklist{background:var(--panel);border:1px solid var(--hair);border-radius:18px;padding:32px 28px;margin:8px 0 8px}
+.checklist-title{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:24px;text-align:center;font-weight:600}
+.cl-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.cl-item{background:rgba(255,255,255,.025);border-radius:11px;padding:15px 16px;border:1px solid var(--hair);display:flex;gap:13px;align-items:flex-start;cursor:pointer;transition:border-color .2s,background .2s}
+.cl-item:hover{border-color:rgba(200,161,80,.3)}
+.cl-item.checked{border-color:rgba(79,203,147,.35);background:rgba(79,203,147,.06)}
+.cl-box{width:20px;height:20px;border-radius:5px;border:2px solid var(--gold);flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--sage)}
+.cl-item.checked .cl-box{border-color:var(--sage);background:rgba(79,203,147,.15)}
+.cl-title{font-size:13px;font-weight:700;color:#fff;margin-bottom:3px;line-height:1.3}
+.cl-detail{font-size:11.5px;color:var(--muted);line-height:1.5}
+
+/* TOC / OBJECTIVE / DASHBOARD / WORKBOOK / SHIFT / QUIZ / SUMMARY / ACTION / RJ / CTA */
+.toc-panel{background:var(--panel);border-radius:18px;padding:30px;margin:0 0 12px;border:1px solid var(--hair)}
+.toc-panel-title{font-family:'Playfair Display',serif;font-size:24px;font-weight:600;color:#fff;margin-bottom:6px}
+.toc-panel-sub{font-size:14.5px;color:var(--muted);margin-bottom:22px;line-height:1.55}
+.toc-items{display:flex;flex-direction:column;gap:9px}
+.toc-item{display:flex;align-items:center;gap:16px;padding:14px 16px;background:rgba(255,255,255,.025);border-radius:11px;border:1px solid var(--hair);transition:all .2s}
+.toc-item:hover{border-color:rgba(200,161,80,.32);background:rgba(200,161,80,.05)}
+.toc-idx{font-family:'Playfair Display',serif;font-size:15px;font-style:italic;color:var(--gold);min-width:26px}
+.toc-info{flex:1}
+.toc-t{font-size:14.5px;font-weight:600;color:var(--text);display:block}
+.toc-s{font-size:12.5px;color:var(--muted);display:block;margin-top:2px}
+.toc-arr{color:var(--gold);font-size:15px}
+
+.obj-panel{background:var(--panel);border-radius:18px;padding:34px 30px;margin:8px 0 14px;border:1px solid var(--hair)}
+.obj-kicker{font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.obj-title{font-family:'Playfair Display',serif;font-size:25px;font-weight:600;color:#fff;margin-bottom:16px;line-height:1.32}
+.obj-text{font-size:15.5px;color:var(--muted);line-height:1.7;margin-bottom:24px}
+.obj-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:24px}
+.obj-stat{text-align:center;padding:20px 8px;background:rgba(255,255,255,.025);border-radius:12px;border:1px solid var(--hair)}
+.obj-stat b{font-family:'Playfair Display',serif;font-size:26px;font-weight:900;display:block;margin-bottom:6px}
+.os1 b{color:var(--violet)}.os2 b{color:var(--gold-light)}.os3 b{color:var(--teal)}.os4 b{color:var(--coral)}
+.obj-stat small{font-size:11px;color:var(--muted);letter-spacing:.02em}
+.obj-note{background:rgba(255,255,255,.025);border-radius:11px;padding:18px 20px;border:1px solid var(--hair)}
+.obj-note-label{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:9px;font-weight:600}
+.obj-note p{font-size:14px;color:var(--muted);line-height:1.6;margin:0}
+
+.lesson-dash{background:var(--panel);border-radius:18px;padding:30px;margin:0 0 12px;border:1px solid var(--hair)}
+.ld-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:12px}
+.ld-label{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.ld-chips{display:flex;gap:8px;flex-wrap:wrap}
+.ld-chip{font-size:11px;font-weight:500;padding:6px 13px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid var(--hair);color:var(--muted);display:flex;align-items:center;gap:7px}
+.ld-dot{width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.ld-sub{font-size:14.5px;color:var(--muted);margin-bottom:20px;line-height:1.6}
+.int-cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.int-card{border-radius:14px;padding:20px 18px;border:1px solid var(--hair);background:rgba(255,255,255,.025);transition:all .25s;text-align:left}
+.int-card:hover{border-color:rgba(200,161,80,.32)}
+.int-card.selected{border-color:var(--gold);background:rgba(200,161,80,.07)}
+.int-idx{font-family:'Playfair Display',serif;font-size:15px;font-style:italic;color:var(--gold);display:block;margin-bottom:10px}
+.int-title{font-size:13px;font-weight:600;color:#fff;margin-bottom:7px;line-height:1.3}
+.int-text{font-size:12.5px;color:var(--muted);line-height:1.55}
+
+.wb-section{background:var(--panel);border:1px solid var(--hair);border-radius:18px;padding:30px;margin:0 0 12px}
+.wb-hdr{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:7px;font-weight:600}
+.wb-title{font-family:'Playfair Display',serif;font-size:23px;font-weight:600;color:#fff;margin-bottom:14px}
+.wb-intro{font-size:14.5px;color:var(--muted);margin-bottom:22px;line-height:1.62}
+.wb-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.wb-field{display:flex;flex-direction:column;gap:8px}
+.wb-lbl{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.wb-area{min-height:88px;width:100%;background:rgba(255,255,255,.04);border:1px solid var(--hair);border-radius:10px;padding:13px 15px;font-family:'Inter',sans-serif;font-size:14.5px;color:var(--text);line-height:1.6;resize:vertical;outline:none;transition:border-color .2s,box-shadow .2s}
+.wb-area:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,161,80,.12)}
+.wb-area::placeholder{color:var(--faint);font-size:13px}
+.wb-saved{font-size:10.5px;color:var(--muted);margin-top:12px;text-align:right;opacity:0;transition:opacity .3s;letter-spacing:.04em}
+.wb-saved.show{opacity:1}
+
+.shift-section{margin:0 0 12px}
+.shift-lbl{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:9px;font-weight:600}
+.shift-sub{font-size:14.5px;color:var(--muted);margin-bottom:18px;line-height:1.55}
+.shift-cards-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.shift-c{border-radius:14px;overflow:hidden;border:1px solid var(--hair);background:var(--panel);transition:all .3s;display:flex;flex-direction:column}
+.shift-c:hover{border-color:rgba(200,161,80,.32)}
+.shift-c.flipped{border-color:var(--gold);background:linear-gradient(135deg,rgba(200,161,80,.1),var(--panel))}
+.shift-face{padding:18px;flex:1;display:flex;flex-direction:column;gap:10px}
+.st-old{background:rgba(240,121,107,.13);color:var(--coral);font-size:9px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;padding:4px 10px;border-radius:20px;width:fit-content}
+.st-new{background:rgba(79,203,147,.14);color:var(--sage);font-size:9px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;padding:4px 10px;border-radius:20px;display:none;width:fit-content}
+.shift-c.flipped .st-old{display:none}
+.shift-c.flipped .st-new{display:inline-block}
+.shift-thinking{font-family:'Playfair Display',serif;font-size:15px;font-weight:600;color:#fff;line-height:1.35;flex:1}
+.shift-hint{font-size:10px;color:var(--faint);letter-spacing:.04em}
+.shift-c.flipped .shift-hint{display:none}
+.shift-check{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-light));display:flex;align-items:center;justify-content:center;font-size:12px;color:#1a1407;opacity:0;transform:scale(.6);transition:all .3s;align-self:flex-end;margin-top:auto}
+.shift-c.flipped .shift-check{opacity:1;transform:scale(1)}
+
+.quiz-block{background:var(--panel);border-radius:16px;padding:30px;margin:18px 0;border:1px solid var(--hair)}
+.quiz-num{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;font-weight:600}
+.quiz-q{font-family:'Playfair Display',serif;font-size:19px;font-weight:600;color:#fff;margin-bottom:20px;line-height:1.4}
+.quiz-opt{display:block;width:100%;text-align:left;padding:14px 18px;border-radius:11px;border:1px solid var(--hair);background:rgba(255,255,255,.03);color:var(--text);font-size:14.5px;margin-bottom:11px;transition:all .2s;line-height:1.5}
+.quiz-opt:hover:not(:disabled){border-color:rgba(200,161,80,.4);background:rgba(200,161,80,.05)}
+.quiz-opt.correct{border-color:var(--sage)!important;background:rgba(79,203,147,.12)!important;color:var(--sage)!important}
+.quiz-opt.wrong{border-color:var(--coral)!important;background:rgba(240,121,107,.1)!important;color:var(--coral)!important}
+.quiz-fb{display:none;margin-top:12px;padding:12px 16px;border-radius:9px;font-size:13px;line-height:1.55}
+.quiz-fb.show{display:block}
+.quiz-fb.ok{background:rgba(79,203,147,.12);color:var(--sage);border:1px solid rgba(79,203,147,.25)}
+.quiz-fb.no{background:rgba(240,121,107,.08);color:var(--coral);border:1px solid rgba(240,121,107,.2)}
+
+.summary-box{background:var(--panel);border-radius:18px;padding:38px 34px;margin:8px 0 12px;border:1px solid var(--hair)}
+.summary-title{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:26px;font-weight:600}
+.summary-item{display:flex;gap:18px;align-items:flex-start;margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid var(--hair)}
+.summary-item:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none}
+.sum-bullet{width:28px;height:28px;border-radius:50%;background:var(--gold);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:13px;font-weight:700;color:#1a1407;margin-top:2px}
+.sum-text{font-size:16px;color:var(--text);line-height:1.6}
+.sum-text strong{color:var(--gold-light);font-weight:600}
+
+.action-mission{background:linear-gradient(135deg,var(--panel),#1a140a);border:1px solid rgba(200,161,80,.25);border-radius:18px;padding:30px;margin:8px 0 12px}
+.am-lbl{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:7px;font-weight:600}
+.am-title{font-family:'Playfair Display',serif;font-size:21px;font-weight:600;color:#fff;margin-bottom:5px}
+.am-sub{font-size:14.5px;color:var(--muted);margin-bottom:18px;line-height:1.55}
+.am-area{width:100%;min-height:72px;background:rgba(255,255,255,.05);border:1px solid rgba(200,161,80,.28);border-radius:10px;padding:14px 16px;font-family:'Inter',sans-serif;font-size:15px;color:var(--text);line-height:1.6;resize:vertical;outline:none}
+.am-area:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,161,80,.12)}
+.am-area::placeholder{color:var(--faint);font-size:14px}
+
+.rj{background:var(--panel);border:1px solid var(--hair);border-radius:18px;padding:30px;margin:24px 0 0}
+.rj-lbl{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:7px;font-weight:600}
+.rj-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:600;color:#fff;margin-bottom:16px;line-height:1.32}
+.rj-area{width:100%;min-height:100px;background:rgba(255,255,255,.04);border:1px solid var(--hair);border-radius:10px;padding:14px 16px;font-family:'Inter',sans-serif;font-size:15px;color:var(--text);line-height:1.7;resize:vertical;outline:none}
+.rj-area:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,161,80,.12)}
+.rj-area::placeholder{color:var(--faint);font-size:14px}
+.rj-note{font-size:12px;color:var(--faint);margin-top:12px;line-height:1.5}
+
+.chapter-cta{background:linear-gradient(135deg,var(--panel),#1a140a);border:1px solid rgba(200,161,80,.3);border-radius:18px;padding:42px 34px;text-align:center;margin:46px 0 0}
+.cta-pre{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-bottom:10px;font-weight:600}
+.cta-title{font-family:'Playfair Display',serif;font-size:29px;font-weight:600;color:var(--gold-light);margin-bottom:10px;line-height:1.22}
+.cta-sub{font-size:14.5px;color:var(--muted);margin:0}
+.footer-credit{text-align:center;font-size:12px;color:var(--faint);padding:46px 0 8px;line-height:1.75;border-top:1px solid var(--hair);margin-top:52px}
+
+/* RESPONSIVE */
+@media (max-width:680px){
+  .yle{font-size:17px;border-radius:0}
+  .yle-body{padding:6px 20px 56px}
+  .yle-hero-inner{padding:64px 22px 56px}
+  .cover-title-main,.cover-title-gold{font-size:38px}
+  .cover-chapter-title{font-size:24px}
+  .cover-quote{font-size:16px}
+  .yle h2{font-size:26px}
+  .step-detail-grid,.infra-grid,.contract-grid,.int-cards,.shift-cards-row,.cl-grid{grid-template-columns:1fr}
+  .bank-cards{grid-template-columns:1fr}
+  .rings-row,.obj-stats,.wb-grid{grid-template-columns:1fr 1fr}
+  .steps-row{grid-template-columns:1fr 1fr}
+  .step-c::after{display:none}
+  .tx-badge{flex-direction:column;gap:14px}
+}
+@media (max-width:440px){
+  .rings-row,.obj-stats,.wb-grid,.steps-row{grid-template-columns:1fr}
+}
+</style>
+
+<div class="yle" id="yleRoot">
+
+  <!-- HERO -->
+  <div class="yle-hero">
+    <div class="yle-hero-bg"></div>
+    <div class="yle-hero-grad"></div>
+    <div class="yle-hero-inner">
+      <div class="cover-eyebrow">Nurse Empire Academy · nurseempire.health</div>
+      <span class="cover-title-main">YOUR LICENSE,</span>
+      <span class="cover-title-gold">Your Empire</span>
+      <div class="cover-rule"></div>
+      <div class="cover-chapter-label">Chapter 3</div>
+      <div class="cover-chapter-title">Open for Business</div>
+      <div class="cover-quote">"Your license is a business asset. Now let's build the business around it."</div>
+      <div class="cover-byline">Alexandra Desbas, MSN, RN · Nurse Empire Academy</div>
+    </div>
+  </div>
+
+  <div class="yle-body">
+
+    <!-- DASHBOARD -->
+    <div class="lesson-dash reveal">
+      <div class="ld-header">
+        <div class="ld-label">Chapter 3 Dashboard</div>
+        <div class="ld-chips">
+          <div class="ld-chip"><div class="ld-dot"></div>Entity</div>
+          <div class="ld-chip"><div class="ld-dot"></div>Banking</div>
+          <div class="ld-chip"><div class="ld-dot"></div>Contracts</div>
+          <div class="ld-chip"><div class="ld-dot"></div>Protection</div>
+        </div>
+      </div>
+      <div class="ld-sub">Before you begin — name where you are in the build. This chapter is the foundation everything else sits on.</div>
+      <div class="int-cards">
+        <button class="int-card" id="int-learn" onclick="yleInt(this,'learn')">
+          <span class="int-idx">01</span>
+          <div class="int-title">I'm still learning the structure</div>
+          <div class="int-text">I want to understand what an LLC actually does and why I need it before I take a single 1099 client.</div>
+        </button>
+        <button class="int-card" id="int-filing" onclick="yleInt(this,'filing')">
+          <span class="int-idx">02</span>
+          <div class="int-title">I'm ready to file</div>
+          <div class="int-text">I want the step-by-step formation playbook and the exact costs for my state so I can open for business this month.</div>
+        </button>
+        <button class="int-card" id="int-protect" onclick="yleInt(this,'protect')">
+          <span class="int-idx">03</span>
+          <div class="int-title">I'm protecting what I'm building</div>
+          <div class="int-text">I want the banking discipline and the two contracts in place so I'm a real, protected business — not a person with exposure.</div>
+        </button>
+      </div>
+    </div>
+
+    <!-- TEXAS BADGE -->
+    <div class="tx-badge reveal">
+      <div class="tx-mark">TX ★ Home base</div>
+      <div>
+        <div class="tx-label">A Note on Examples</div>
+        <div class="tx-body">I am based in Houston, Texas — so throughout this chapter I will use Texas as the reference point for costs, timelines, and the actual filing process. If you are in another state, I will flag where things differ and tell you exactly where to look for your state's specific requirements.</div>
+      </div>
+    </div>
+
+    <!-- WORKBOOK -->
+    <div class="wb-section reveal">
+      <div class="wb-hdr">Chapter 3 Workbook</div>
+      <div class="wb-title">Your Formation Notes</div>
+      <div class="wb-intro">Use these fields to plan your build before you file. Capture the decisions here so the checklist at the end is just execution. Notes save automatically to your browser.</div>
+      <div class="wb-grid">
+        <div class="wb-field">
+          <label class="wb-lbl">My Business Name</label>
+          <textarea class="wb-area" data-key="bizname" placeholder="The name you'll register (must include 'LLC'). Check availability on your state's SOS site." oninput="yleSave('bizname',this.value)"></textarea>
+        </div>
+        <div class="wb-field">
+          <label class="wb-lbl">My State + Filing Cost</label>
+          <textarea class="wb-area" data-key="state" placeholder="Your state, the filing fee, and any annual fee or hidden cost (e.g. CA franchise tax)." oninput="yleSave('state',this.value)"></textarea>
+        </div>
+        <div class="wb-field">
+          <label class="wb-lbl">My Bank Choice</label>
+          <textarea class="wb-area" data-key="bank" placeholder="Mercury, Relay, or a traditional bank — and why it fits how you'll operate." oninput="yleSave('bank',this.value)"></textarea>
+        </div>
+        <div class="wb-field">
+          <label class="wb-lbl">Where I'll Get My Contracts</label>
+          <textarea class="wb-area" data-key="contracts" placeholder="Your plan for the Independent Contractor Agreement and BAA before your first client." oninput="yleSave('contracts',this.value)"></textarea>
+        </div>
+        <div class="wb-field" style="grid-column:1/-1">
+          <label class="wb-lbl">My Target "Open for Business" Date</label>
+          <textarea class="wb-area" data-key="opendate" placeholder="The two-week window you're committing to. Name the date you'll be fully set up." oninput="yleSave('opendate',this.value)" style="min-height:64px"></textarea>
+        </div>
+      </div>
+      <div class="wb-saved" id="wbSaved">&#x2713; Notes saved to your browser</div>
+    </div>
+
+    <!-- EMPIRE SHIFT -->
+    <div class="shift-section reveal">
+      <div class="shift-lbl">Empire Shift</div>
+      <div class="shift-sub">Click each card to replace the hesitation with the operator's view. Cards stay flipped when you return.</div>
+      <div class="shift-cards-row">
+        <div class="shift-c" onclick="yleFlip(this)">
+          <div class="shift-face">
+            <span class="st-old">Old Thinking</span><span class="st-new">New Thinking &#x2713;</span>
+            <div class="shift-thinking" data-old="Setting up a business sounds complicated and expensive" data-new="In Texas it's about $300 and two weeks — LLC, EIN, bank account, done">Setting up a business sounds complicated and expensive</div>
+            <div class="shift-hint">Tap to shift &rarr;</div>
+            <div class="shift-check">&#x2713;</div>
+          </div>
+        </div>
+        <div class="shift-c" onclick="yleFlip(this)">
+          <div class="shift-face">
+            <span class="st-old">Old Thinking</span><span class="st-new">New Thinking &#x2713;</span>
+            <div class="shift-thinking" data-old="I'll just use my own name and bank account to start" data-new="Mixing personal and business money weakens my LLC and exposes my personal assets — separate from day one">I'll just use my own name and bank account to start</div>
+            <div class="shift-hint">Tap to shift &rarr;</div>
+            <div class="shift-check">&#x2713;</div>
+          </div>
+        </div>
+        <div class="shift-c" onclick="yleFlip(this)">
+          <div class="shift-face">
+            <span class="st-old">Old Thinking</span><span class="st-new">New Thinking &#x2713;</span>
+            <div class="shift-thinking" data-old="An LLC means I'm fully protected" data-new="An LLC shields my personal assets — but I still need malpractice insurance for clinical work. Both are required">An LLC means I'm fully protected</div>
+            <div class="shift-hint">Tap to shift &rarr;</div>
+            <div class="shift-check">&#x2713;</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOC -->
+    <div class="toc-panel reveal">
+      <div class="toc-panel-title">Table of Contents</div>
+      <div class="toc-panel-sub">Move through once as a class, then return to any section when you are ready to act.</div>
+      <div class="toc-items">
+        <a class="toc-item" data-target="objective"><span class="toc-idx">00</span><div class="toc-info"><span class="toc-t">Chapter Objective</span><span class="toc-s">What you will have done by the end of this chapter</span></div><span class="toc-arr">&rarr;</span></a>
+        <a class="toc-item" data-target="s01"><span class="toc-idx">01</span><div class="toc-info"><span class="toc-t">Before Your First Client</span><span class="toc-s">The foundation everything sits on</span></div><span class="toc-arr">&rarr;</span></a>
+        <a class="toc-item" data-target="s02"><span class="toc-idx">02</span><div class="toc-info"><span class="toc-t">Why You Need an LLC</span><span class="toc-s">Asset protection and credibility</span></div><span class="toc-arr">&rarr;</span></a>
+        <a class="toc-item" data-target="s03"><span class="toc-idx">03</span><div class="toc-info"><span class="toc-t">Formation Steps</span><span class="toc-s">8 steps from zero to open</span></div><span class="toc-arr">&rarr;</span></a>
+        <a class="toc-item" data-target="s04"><span class="toc-idx">04</span><div class="toc-info"><span class="toc-t">State Filing Fees</span><span class="toc-s">8 states compared</span></div><span class="toc-arr">&rarr;</span></a>
+        <a class="toc-item" data-target="s05"><span class="toc-idx">05</span><div class="toc-info"><span class="toc-t">The Four Pillars</span><span class="toc-s">Your business infrastructure</span></div><span class="toc-arr">&rarr;</span></a>
+        <a class="toc-item" data-target="s06"><span class="toc-idx">06</span><div class="toc-info"><span class="toc-t">Business Banking</span><span class="toc-s">The one rule that matters most</span></div><span class="toc-arr">&rarr;</span></a>
+        <a class="toc-item" data-target="s07"><span class="toc-idx">07</span><div class="toc-info"><span class="toc-t">The Contracts</span><span class="toc-s">Two agreements before every client</span></div><span class="toc-arr">&rarr;</span></a>
+        <a class="toc-item" data-target="s09"><span class="toc-idx">08</span><div class="toc-info"><span class="toc-t">Your Action Plan</span><span class="toc-s">The Open for Business checklist</span></div><span class="toc-arr">&rarr;</span></a>
+      </div>
+    </div>
+
+    <!-- OBJECTIVE -->
+    <div class="obj-panel reveal" id="objective">
+      <div class="obj-kicker">Chapter 3 Objective</div>
+      <div class="obj-title">By the end of this chapter, you will have a complete, protected business foundation — and a checklist to finish it in two weeks.</div>
+      <div class="obj-text">We cover why an LLC separates your personal assets from business liability, the eight-step formation playbook (using Texas as the worked example), what it costs across eight states, the four pillars of your infrastructure, the one banking rule that preserves your protection, and the two contracts required before any client work begins.</div>
+      <div class="obj-stats">
+        <div class="obj-stat os1"><b>$300</b><small>TX Filing Cost</small></div>
+        <div class="obj-stat os2"><b>2 wks</b><small>To Open</small></div>
+        <div class="obj-stat os3"><b>4</b><small>Infra Pillars</small></div>
+        <div class="obj-stat os4"><b>2</b><small>Core Contracts</small></div>
+      </div>
+      <div class="obj-note">
+        <div class="obj-note-label">How to use this chapter</div>
+        <p>This is the most procedural chapter in the course — and the most important to actually do. Read it once for the full picture, fill in the workbook, then work the checklist at the end in order. Do not take your first client before your LLC and business bank account exist.</p>
+      </div>
+    </div>
+
+    <!-- SECTION 01 -->
+    <div id="s01"></div>
+    <div class="yle-sec"><span class="yle-sec-idx">01</span><span class="yle-sec-label">Before Your First Client</span><span class="yle-sec-line"></span></div>
+    <div class="yle-read">
+      <h2>Before You Take Your First 1099 Client — Read This</h2>
+      <p class="yle-lead">You have done the mindset work. You understand the income stack. You are ready to move.</p>
+      <p>But before you take a single 1099 client, do a single LNC case review, send a single consulting invoice, or post a single service offering — you need to do what this chapter covers first.</p>
+      <p>Because without the legal and financial infrastructure in place, you are not a business. You are a person providing services with your personal name, your personal bank account, and your personal assets on the line. And in healthcare, personal liability is not something you want to test.</p>
+      <p><strong>This chapter is the foundation everything else sits on.</strong> A basic business infrastructure — LLC, EIN, business bank account, and two core contracts — can be set up in less than two weeks. Some of it in one afternoon.</p>
+    </div>
+
+    <div class="callout">
+      <strong>The one rule of this chapter</strong>
+      Do not take your first 1099 client before completing your LLC formation and opening your business bank account. Everything else can be built in parallel. Those two cannot wait.
+    </div>
+
+    <div class="fig-label reveal">Figure 1 — Why an LLC Changes Everything: The Numbers</div>
+    <div class="stat-rings reveal">
+      <div class="stat-rings-title">What an LLC Does For You — At a Glance</div>
+      <div class="rings-row">
+        <div class="ring-card"><div class="ring-outer ro1"><div class="ring-inner"><span class="ring-pct">100%</span><span class="ring-unit">protection</span></div></div><div class="ring-label">Personal Asset Protection</div><div class="ring-sub">Your home, savings, and car are shielded from business claims</div></div>
+        <div class="ring-card"><div class="ring-outer ro2"><div class="ring-inner"><span class="ring-pct">$300</span><span class="ring-unit">in Texas</span></div></div><div class="ring-label">Texas LLC Filing Fee</div><div class="ring-sub">One-time cost to establish your legal business entity</div></div>
+        <div class="ring-card"><div class="ring-outer ro3"><div class="ring-inner"><span class="ring-pct">10</span><span class="ring-unit">minutes</span></div></div><div class="ring-label">EIN Application Time</div><div class="ring-sub">Free from IRS.gov — your business tax ID, instant online</div></div>
+        <div class="ring-card"><div class="ring-outer ro4"><div class="ring-inner"><span class="ring-pct">2</span><span class="ring-unit">weeks</span></div></div><div class="ring-label">Time to Open for Business</div><div class="ring-sub">LLC → EIN → bank account → contracts → done</div></div>
+      </div>
+      <div class="rings-source">Texas LLC filing fee via the Texas Secretary of State (sos.texas.gov), 2026 · EIN free and instant at IRS.gov · Standard Texas processing 2–3 business days</div>
+    </div>
+    <div class="fig-note reveal">An LLC does not replace malpractice insurance — both are required. Chapter 5 covers insurance in full.</div>
+
+    <!-- SECTION 02 -->
+    <div id="s02"></div>
+    <div class="yle-sec"><span class="yle-sec-idx">02</span><span class="yle-sec-label">Why an LLC</span><span class="yle-sec-line"></span></div>
+    <div class="yle-read">
+      <h2>Why You Need an LLC. No, Seriously.</h2>
+      <p>An LLC — Limited Liability Company — does one primary thing that matters enormously for a nurse building an independent practice: <strong>it separates your personal assets from your business liabilities.</strong></p>
+      <p>Here is what that means in practice. If a client disputes a payment, files a complaint, or pursues legal action against your nursing consulting business, they can only go after business assets — not your personal savings, your home, or anything else in your personal name. Without an LLC, all of that is exposed.</p>
+      <p>For nurses specifically, there is an additional reason the LLC matters beyond protection. Many facilities, consulting clients, and legal firms require a registered business entity before they will engage you as a contractor. Walking in as "Jane Smith RN" and walking in as "Smith Clinical Consulting LLC" are two completely different professional presentations.</p>
+      <ul class="clist">
+        <li><strong>Personal asset protection.</strong> Your home, personal savings, and personal accounts are shielded from business claims and disputes.</li>
+        <li><strong>Professional credibility.</strong> Clients and facilities take a registered business more seriously than an individual contractor.</li>
+        <li><strong>Tax flexibility.</strong> LLCs can elect to be taxed in multiple ways — covered fully in Chapter 4.</li>
+        <li><strong>Business banking access.</strong> Most banks require a business entity to open a business checking account.</li>
+        <li><strong>Contract clarity.</strong> Agreements are signed under your business name — cleaner, more professional, more protected.</li>
+        <li><strong>Scalability.</strong> Adding services, subcontractors, or business partners is structurally cleaner under an LLC.</li>
+      </ul>
+    </div>
+
+    <div class="warning-box">
+      <strong>Critical — LLC is not malpractice insurance</strong>
+      An LLC protects your personal assets from business liability claims. It does not protect you from professional liability related to your clinical practice. You still need active professional liability (malpractice) insurance for any independent clinical work. Chapter 5 covers exactly what you need and what it costs.
+    </div>
+
+    <!-- SECTION 03 -->
+    <div id="s03"></div>
+    <div class="yle-sec"><span class="yle-sec-idx">03</span><span class="yle-sec-label">Formation Steps</span><span class="yle-sec-line"></span></div>
+    <div class="yle-read">
+      <h2>How to Form Your LLC — The Texas Playbook</h2>
+      <p>Here is the exact process in Texas. If you are in another state, the steps are identical — only the website, fee, and processing time change. I will tell you where to look for each one.</p>
+    </div>
+
+    <div class="fig-label reveal">Figure 2 — LLC Formation: 8 Steps from Zero to Open</div>
+    <div class="step-timeline reveal">
+      <div class="steps-row">
+        <div class="step-c"><div class="step-circle sc1">01</div><div class="step-clabel">Choose Your Name</div><div class="step-csub">Day 1</div></div>
+        <div class="step-c"><div class="step-circle sc2">02</div><div class="step-clabel">Pick Registered Agent</div><div class="step-csub">Day 1</div></div>
+        <div class="step-c"><div class="step-circle sc3">03</div><div class="step-clabel">File Certificate</div><div class="step-csub">Day 2</div></div>
+        <div class="step-c"><div class="step-circle sc4">04</div><div class="step-clabel">Wait for Approval</div><div class="step-csub">Days 3–5</div></div>
+      </div>
+      <div class="steps-row">
+        <div class="step-c"><div class="step-circle sc5">05</div><div class="step-clabel">Get Your EIN</div><div class="step-csub">Day 5 · Free</div></div>
+        <div class="step-c"><div class="step-circle sc6">06</div><div class="step-clabel">Open Bank Account</div><div class="step-csub">Days 6–7</div></div>
+        <div class="step-c"><div class="step-circle sc7">07</div><div class="step-clabel">Create Op Agreement</div><div class="step-csub">Days 7–14</div></div>
+        <div class="step-c"><div class="step-circle sc8">08</div><div class="step-clabel">Open for Business</div><div class="step-csub">Week 2</div></div>
+      </div>
+      <div class="step-detail-grid">
+        <div class="step-dcard"><div class="sdc-num n1">STEP 01 — Choose Your Business Name</div><div class="sdc-title">Pick a name, check availability</div><div class="sdc-desc">Must include "LLC." Must not already be registered in Texas. Search at sos.texas.gov. Can be your own name or a business name — "Smith Clinical Consulting LLC" works great.</div><span class="sdc-cost">Free to search</span></div>
+        <div class="step-dcard"><div class="sdc-num n2">STEP 02 — Registered Agent</div><div class="sdc-title">Required in every state</div><div class="sdc-desc">Receives official government documents on your behalf. You can be your own registered agent if you have a Texas address. Or use a service for privacy.</div><span class="sdc-cost">Free (yourself) or $50–$150/yr service</span></div>
+        <div class="step-dcard"><div class="sdc-num n3">STEP 03 — File Certificate of Formation</div><div class="sdc-title">Texas: SOSDirect (sos.texas.gov)</div><div class="sdc-desc">The official document that creates your LLC. Filed online in Texas. You will need your business name, registered agent, and your own name as the member.</div><span class="sdc-cost">$300 in Texas · ~15 minutes online</span></div>
+        <div class="step-dcard"><div class="sdc-num n4">STEP 04 — Wait for Approval</div><div class="sdc-title">Texas processes fast</div><div class="sdc-desc">Standard processing is 2–3 business days in Texas. Expedited is 1 business day for an additional fee. Your approved Certificate is delivered digitally. Print it and save it.</div><span class="sdc-cost">2–3 business days standard</span></div>
+        <div class="step-dcard"><div class="sdc-num n5">STEP 05 — Get Your EIN from the IRS</div><div class="sdc-title">Your business tax ID — free</div><div class="sdc-desc">Go to IRS.gov and search "Apply for an EIN online." Takes 10 minutes. Completely free. You receive it immediately. You need this to open a business bank account and receive payments as a business.</div><span class="sdc-cost">100% free — IRS.gov</span></div>
+        <div class="step-dcard"><div class="sdc-num n6">STEP 06 — Open Business Bank Account</div><div class="sdc-title">Never mix personal and business money</div><div class="sdc-desc">Use your Certificate of Formation and EIN. Mercury and Relay are recommended — both are free, open instantly online, and have no minimums. Traditional banks take 1–3 days and often charge fees.</div><span class="sdc-cost">Free with Mercury or Relay</span></div>
+        <div class="step-dcard"><div class="sdc-num n7">STEP 07 — Create Operating Agreement</div><div class="sdc-title">Not required in TX but strongly recommended</div><div class="sdc-desc">Documents how your LLC is managed and owned. Required by some banks. Free templates available at LegalZoom and LawDepot. A business attorney can draft one for $200–$500.</div><span class="sdc-cost">Free templates available online</span></div>
+        <div class="step-dcard"><div class="sdc-num n8">STEP 08 — You Are Open for Business</div><div class="sdc-title">Total cost in Texas: ~$300</div><div class="sdc-desc">LLC registered. EIN obtained. Business bank account open. Operating agreement in place. You can now sign contracts, send invoices, receive payments, and operate as a legitimate business entity.</div><span class="sdc-cost">Total: $300 filing + optional services</span></div>
+      </div>
+    </div>
+    <div class="fig-note reveal">Texas-specific process shown. Steps are identical in all states — only the website, fee, and processing time change. Verify current fees at your state's Secretary of State website.</div>
+
+    <!-- SECTION 04 -->
+    <div id="s04"></div>
+    <div class="yle-sec"><span class="yle-sec-idx">04</span><span class="yle-sec-label">State Filing Fees</span><span class="yle-sec-line"></span></div>
+    <div class="yle-read">
+      <h2>What It Costs — 8 States Compared</h2>
+      <p>Texas is one of the most straightforward states for LLC formation but not the cheapest. Here is how it compares. Fees are current as of 2026 — always confirm directly with your state's Secretary of State before filing.</p>
+    </div>
+
+    <div class="fig-label reveal">Figure 3 — LLC Filing Fees by State (2026)</div>
+    <div class="state-bars reveal">
+      <div class="state-row"><div class="state-meta"><span class="state-name">Texas <em>★ Our home base</em></span><span class="state-fee" style="color:var(--gold-light)">$300</span></div><div class="state-track"><div class="state-fill" data-w="78" style="background:var(--gold)"><span class="sf-label">2–3 days</span></div></div><div class="state-note">sos.texas.gov · No annual fee · Franchise tax report required, no tax due for most small LLCs</div></div>
+      <div class="state-row"><div class="state-meta"><span class="state-name">New York</span><span class="state-fee" style="color:var(--sky)">$200</span></div><div class="state-track"><div class="state-fill" data-w="52" style="background:var(--sky)"><span class="sf-label">3–5 days</span></div></div><div class="state-note">Hidden cost: a publication requirement adds $1,000–$2,000 in some counties. Factor this in before filing.</div></div>
+      <div class="state-row"><div class="state-meta"><span class="state-name">Illinois</span><span class="state-fee" style="color:var(--coral)">$150</span></div><div class="state-track"><div class="state-fill" data-w="39" style="background:var(--coral)"><span class="sf-label">10–15 days</span></div></div><div class="state-note">$75/year annual report · Slower processing than most states</div></div>
+      <div class="state-row"><div class="state-meta"><span class="state-name">Florida</span><span class="state-fee" style="color:var(--teal)">$125</span></div><div class="state-track"><div class="state-fill" data-w="33" style="background:var(--teal)"><span class="sf-label">1–2 weeks</span></div></div><div class="state-note">$138.75/year annual report fee · Online filing at SunBiz.org</div></div>
+      <div class="state-row"><div class="state-meta"><span class="state-name">North Carolina</span><span class="state-fee" style="color:var(--amber)">$125</span></div><div class="state-track"><div class="state-fill" data-w="33" style="background:var(--amber)"><span class="sf-label">5–7 days</span></div></div><div class="state-note">$202/year annual report — one of the higher annual fees</div></div>
+      <div class="state-row"><div class="state-meta"><span class="state-name">Pennsylvania</span><span class="state-fee" style="color:var(--sage)">$125</span></div><div class="state-track"><div class="state-fill" data-w="33" style="background:var(--sage)"><span class="sf-label">5–7 days</span></div></div><div class="state-note">No annual report required — one of the simplest ongoing compliance requirements</div></div>
+      <div class="state-row"><div class="state-meta"><span class="state-name">Georgia</span><span class="state-fee" style="color:var(--pink)">$100</span></div><div class="state-track"><div class="state-fill" data-w="26" style="background:var(--pink)"><span class="sf-label">7–10 days</span></div></div><div class="state-note">$50/year annual registration · Straightforward process</div></div>
+      <div class="state-row"><div class="state-meta"><span class="state-name">California</span><span class="state-fee" style="color:var(--violet)">$70</span></div><div class="state-track"><div class="state-fill" data-w="18" style="background:var(--violet)"><span class="sf-label">3–5 days</span></div></div><div class="state-note">Lowest filing fee — but an $800/year minimum franchise tax regardless of income. The most expensive ongoing cost of any state listed.</div></div>
+    </div>
+    <div class="fig-note reveal">Filing fees current at individual state Secretary of State websites, 2026. Fees change — always confirm before filing. California nurses: the $70 filing fee is misleading; budget for the $800/year minimum franchise tax.</div>
+
+    <!-- SECTION 05 -->
+    <div id="s05"></div>
+    <div class="yle-sec"><span class="yle-sec-idx">05</span><span class="yle-sec-label">Your Four Pillars</span><span class="yle-sec-line"></span></div>
+    <div class="yle-read">
+      <h2>The Four Pillars of Your Business Infrastructure</h2>
+      <p>Beyond the LLC itself, there are four components every nurse entrepreneur needs before operating independently. Think of these as the walls of the business — without any one of them, the structure is not sound.</p>
+    </div>
+
+    <div class="fig-label reveal">Figure 4 — Your Business Infrastructure: Four Pillars</div>
+    <div class="infra-grid reveal">
+      <div class="infra-card"><div class="infra-top it1"><div class="infra-num">01</div><div><span class="infra-label">The Legal Foundation</span><span class="infra-title">Your LLC Entity</span></div></div><div class="infra-body"><ul class="infra-items"><li>Certificate of Formation filed and approved</li><li>EIN obtained from IRS.gov (free, instant)</li><li>Operating Agreement drafted</li><li>Business address designated (home or virtual mailbox)</li><li>Registered agent in place</li></ul></div></div>
+      <div class="infra-card"><div class="infra-top it2"><div class="infra-num">02</div><div><span class="infra-label">The Money System</span><span class="infra-title">Business Banking</span></div></div><div class="infra-body"><ul class="infra-items"><li>Dedicated business checking account — never mix funds</li><li>Separate tax reserve savings (25–30% of every payment)</li><li>Invoicing set up — Stripe, Wave, or Square</li><li>Basic bookkeeping — Wave (free) or QuickBooks Self-Employed</li></ul></div></div>
+      <div class="infra-card"><div class="infra-top it3"><div class="infra-num">03</div><div><span class="infra-label">The Safety Net</span><span class="infra-title">Insurance</span></div></div><div class="infra-body"><ul class="infra-items"><li>Professional liability (malpractice) — NSO, Proliability, or CM&amp;F Group</li><li>General liability if meeting clients in person</li><li>Cyber liability if handling any PHI digitally</li><li>Confirm your employer policy does NOT cover independent work</li></ul></div></div>
+      <div class="infra-card"><div class="infra-top it4"><div class="infra-num">04</div><div><span class="infra-label">The Paper Trail</span><span class="infra-title">Contracts</span></div></div><div class="infra-body"><ul class="infra-items"><li>Independent Contractor Agreement for every engagement</li><li>Business Associate Agreement (BAA) when PHI is involved</li><li>Non-Disclosure Agreement for confidential client work</li><li>Invoice template with clear payment terms (Net 15 or Net 30)</li></ul></div></div>
+    </div>
+
+    <!-- SECTION 06 -->
+    <div id="s06"></div>
+    <div class="yle-sec"><span class="yle-sec-idx">06</span><span class="yle-sec-label">Business Banking</span><span class="yle-sec-line"></span></div>
+    <div class="yle-read">
+      <h2>Your Business Bank Account — The One Rule That Matters Most</h2>
+      <p>Say it with me: <strong>never mix personal and business money.</strong> Ever. Not once. Not "just this one time."</p>
+      <p>When your personal and business transactions are in the same account, three things go wrong. Tax prep becomes a nightmare — every transaction has to be sorted manually. Your LLC protection is weakened — courts can pierce the corporate veil if it looks like you and your business are financially the same. And your business financial picture is invisible — you cannot see what you are actually earning or spending as a business.</p>
+      <p>The good news: setting up a free business bank account now takes about as long as ordering takeout.</p>
+    </div>
+
+    <div class="fig-label reveal">Figure 5 — Business Banking Options for Nurse Entrepreneurs</div>
+    <div class="bank-cards reveal">
+      <div class="bank-card featured"><div class="bank-tag">★ Top Pick</div><div class="bank-name">Mercury</div><span class="bank-type">Online Business Bank</span><div class="bank-fee">$0</div><span class="bank-fee-label">per month, always</span><div class="bank-feature">No minimums. Instant online setup with EIN + Certificate of Formation. Built-in invoicing and payment tracking. Favorite of health tech consultants and digital businesses.</div></div>
+      <div class="bank-card featured"><div class="bank-tag">★ Top Pick</div><div class="bank-name">Relay</div><span class="bank-type">Online Business Bank</span><div class="bank-fee">$0</div><span class="bank-fee-label">per month, always</span><div class="bank-feature">Up to 20 sub-accounts — perfect for separating tax reserves, operating funds, and savings. Best option for nurses building multiple income streams simultaneously.</div></div>
+      <div class="bank-card"><div class="bank-name">Lili</div><span class="bank-type">Built for Freelancers</span><div class="bank-fee">$0–$17</div><span class="bank-fee-label">per month (Pro plan)</span><div class="bank-feature">Automatically sets aside a tax percentage from every deposit. Great for new 1099 earners who want the savings discipline built in.</div></div>
+      <div class="bank-card"><div class="bank-name">Chase Business</div><span class="bank-type">Traditional Bank</span><div class="bank-fee">$15</div><span class="bank-fee-label">per month (waivable)</span><div class="bank-feature">Best if you prefer in-person banking, need branch access, or want to build toward a business credit card. Monthly fee waived with qualifying activity.</div></div>
+      <div class="bank-card"><div class="bank-name">Wells Fargo</div><span class="bank-type">Traditional Bank</span><div class="bank-fee">$10</div><span class="bank-fee-label">per month (waivable)</span><div class="bank-feature">Strong branch network — good for concierge or private duty nurses who handle cash. Business credit building options available.</div></div>
+    </div>
+    <div class="fig-note reveal">For most nurses starting out: Mercury or Relay. Both are free, open instantly online with your EIN and Certificate of Formation, no minimum balance required. You can be banking within 24 hours of LLC approval.</div>
+
+    <!-- SECTION 07 -->
+    <div id="s07"></div>
+    <div class="yle-sec"><span class="yle-sec-idx">07</span><span class="yle-sec-label">The Contracts</span><span class="yle-sec-line"></span></div>
+    <div class="yle-read">
+      <h2>Two Contracts Before Every Client. No Exceptions.</h2>
+      <p>You do not need a lawyer for every engagement. But you do need these two agreements in place before any client work begins. They protect you, protect your client, and set the professional tone for every relationship you build as a business.</p>
+    </div>
+
+    <div class="fig-label reveal">Figure 6 — Your Two Essential Contracts</div>
+    <div class="contract-grid reveal">
+      <div class="contract-card">
+        <div class="contract-header ch1"><div class="contract-name">Independent Contractor Agreement</div><div class="contract-tagline">Required for every single engagement — no exceptions</div></div>
+        <div class="contract-body">
+          <span class="contract-slabel">What It Covers</span>
+          <div class="contract-item">Scope of services and deliverables</div>
+          <div class="contract-item">Your hourly or project rate</div>
+          <div class="contract-item">Payment terms (Net 15 or Net 30)</div>
+          <div class="contract-item">Confidentiality clause</div>
+          <div class="contract-item">Ownership of work product</div>
+          <div class="contract-item">Your independent contractor status</div>
+          <div class="contract-item">Termination terms for both parties</div>
+          <span class="contract-slabel">Where to Get One</span>
+          <div class="contract-item">Free templates: LegalZoom, LawDepot, Wonder.Legal</div>
+          <div class="contract-item">Attorney review for first contract: $150–$400</div>
+          <div class="contract-item">Recommended for your first few engagements</div>
+        </div>
+      </div>
+      <div class="contract-card">
+        <div class="contract-header ch2"><div class="contract-name">Business Associate Agreement (BAA)</div><div class="contract-tagline">Required any time your work involves patient information</div></div>
+        <div class="contract-body">
+          <span class="contract-slabel">What It Covers</span>
+          <div class="contract-item">How PHI will be accessed, stored, and protected</div>
+          <div class="contract-item">Security safeguards you have in place</div>
+          <div class="contract-item">Breach notification procedures</div>
+          <div class="contract-item">Permitted uses of PHI</div>
+          <div class="contract-item">Return or destruction of PHI at engagement end</div>
+          <div class="contract-item">Both parties' HIPAA obligations</div>
+          <span class="contract-slabel">Where to Get One</span>
+          <div class="contract-item">Many clients provide their own — review before signing</div>
+          <div class="contract-item">Free templates: HHS.gov and HIPAA Journal</div>
+          <div class="contract-item">Never begin PHI work until this is signed by both parties</div>
+        </div>
+      </div>
+    </div>
+    <div class="fig-note reveal">Working with PHI without a signed BAA is a HIPAA violation regardless of any other agreements in place. This is non-negotiable — the BAA must be fully executed before any access to patient information begins.</div>
+
+    <div class="callout">
+      <strong>AI Tools and PHI — Your Standing Rule</strong>
+      Never input patient names, dates of birth, medical record numbers, diagnoses, or any PHI into Claude, ChatGPT, or any other AI tool. Use initials, fictional details, or general descriptions when working through clinical scenarios in AI tools. This applies always, with no exceptions, regardless of the task.
+    </div>
+
+    <!-- SECTION 08 — TEXAS SPECIFICS -->
+    <div class="yle-sec"><span class="yle-sec-idx">08</span><span class="yle-sec-label">Texas Specifics</span><span class="yle-sec-line"></span></div>
+    <div class="yle-read">
+      <h2>Texas Nurses — A Few Things Just For You</h2>
+      <h3>The Texas Franchise Tax — Less Scary Than It Sounds</h3>
+      <p>Texas has a franchise tax on businesses, but here is the thing: <strong>most new nurse entrepreneur LLCs will owe absolutely nothing.</strong> The "no tax due" threshold for 2026 is approximately $2.47 million in total revenue. If your LLC earns below that — which it almost certainly will in its early years — you file a "no tax due" report annually at the Texas Comptroller's website. The report is required. The payment is zero. Takes about 10 minutes online.</p>
+      <h3>Your Texas Nursing License</h3>
+      <p>Forming an LLC does not change anything about your Texas Board of Nursing obligations. Your RN license is issued to you personally — not your LLC. You remain individually responsible for your license maintenance, CE hours, and practicing within your scope of practice. The LLC is your business wrapper, not a clinical credential.</p>
+      <h3>Your Business Address</h3>
+      <p>You can use your home address in Texas — it becomes part of the public record. If you prefer privacy, a virtual mailbox service like Anytime Mailbox or iPostal1 gives you a real street address for $10–$25 per month and keeps your home address off the public filing.</p>
+    </div>
+
+    <!-- SECTION 09 — CHECKLIST -->
+    <div id="s09"></div>
+    <div class="yle-sec"><span class="yle-sec-idx">09</span><span class="yle-sec-label">Your Action Plan</span><span class="yle-sec-line"></span></div>
+    <div class="yle-read">
+      <h2>Your Open for Business Checklist</h2>
+      <p>Work through this in order. Do not skip steps. Each one builds on the last and protects everything that follows. Tap an item to check it off — your progress saves automatically.</p>
+    </div>
+
+    <div class="action-checklist reveal">
+      <div class="checklist-title">Open for Business — 11 Steps to Legal and Protected</div>
+      <div class="cl-grid">
+        <div class="cl-item" onclick="yleCheck(this)" data-cl="1"><div class="cl-box">&#x2713;</div><div><div class="cl-title">Choose and confirm your business name</div><div class="cl-detail">Search sos.texas.gov (or your state's SOS site) to confirm availability. Must include "LLC."</div></div></div>
+        <div class="cl-item" onclick="yleCheck(this)" data-cl="2"><div class="cl-box">&#x2713;</div><div><div class="cl-title">Designate your registered agent</div><div class="cl-detail">You (free) or a service ($50–$150/yr). Set this up before filing your Certificate.</div></div></div>
+        <div class="cl-item" onclick="yleCheck(this)" data-cl="3"><div class="cl-box">&#x2713;</div><div><div class="cl-title">File your Certificate of Formation</div><div class="cl-detail">Texas: sos.texas.gov — $300. About 15 minutes online. Processing: 2–3 business days.</div></div></div>
+        <div class="cl-item" onclick="yleCheck(this)" data-cl="4"><div class="cl-box">&#x2713;</div><div><div class="cl-title">Get your EIN from the IRS</div><div class="cl-detail">IRS.gov → "Apply for EIN online" → 10 minutes → free → you receive it instantly.</div></div></div>
+        <div class="cl-item" onclick="yleCheck(this)" data-cl="5"><div class="cl-box">&#x2713;</div><div><div class="cl-title">Open your business bank account</div><div class="cl-detail">Mercury or Relay recommended. Bring your Certificate of Formation, EIN, and personal ID.</div></div></div>
+        <div class="cl-item" onclick="yleCheck(this)" data-cl="6"><div class="cl-box">&#x2713;</div><div><div class="cl-title">Open a separate tax reserve savings account</div><div class="cl-detail">Set aside 25–30% of every business payment. Chapter 4 gives you the exact math.</div></div></div>
+        <div class="cl-item" onclick="yleCheck(this)" data-cl="7"><div class="cl-box">&#x2713;</div><div><div class="cl-title">Create your Operating Agreement</div><div class="cl-detail">Free templates at LegalZoom or LawDepot. Even single-member LLCs should have one.</div></div></div>
+        <div class="cl-item" onclick="yleCheck(this)" data-cl="8"><div class="cl-box">&#x2713;</div><div><div class="cl-title">Get your Independent Contractor Agreement template</div><div class="cl-detail">Customize with your business name, rates, and payment terms before your first client.</div></div></div>
+        <div class="cl-item" onclick="yleCheck(this)" data-cl="9"><div class="cl-box">&#x2713;</div><div><div class="cl-title">Understand your BAA obligations</div><div class="cl-detail">Know which services involve PHI. Review an HHS.gov template. Never start PHI work without a signed BAA.</div></div></div>
+        <div class="cl-item" onclick="yleCheck(this)" data-cl="10"><div class="cl-box">&#x2713;</div><div><div class="cl-title">Confirm your malpractice insurance</div><div class="cl-detail">Chapter 5 covers this fully. Do not take your first client without personal professional liability coverage.</div></div></div>
+        <div class="cl-item" onclick="yleCheck(this)" data-cl="11"><div class="cl-box">&#x2713;</div><div><div class="cl-title">Set up basic bookkeeping</div><div class="cl-detail">Wave (free) or QuickBooks Self-Employed ($20/mo). Set up before your first invoice.</div></div></div>
+      </div>
+    </div>
+
+    <div class="key-point">
+      <p>The nurses who struggle in their first year of independent practice almost always have the same thing in common: <em>they skipped the infrastructure and jumped straight to clients.</em> The foundation takes two weeks. It protects everything that follows. Do it first.</p>
+    </div>
+
+    <!-- KNOWLEDGE CHECKS -->
+    <div class="yle-sec"><span class="yle-sec-idx">10</span><span class="yle-sec-label">Knowledge Checks</span><span class="yle-sec-line"></span></div>
+    <div class="yle-read"><h2>Confirm You Have the Foundation</h2></div>
+
+    <div class="quiz-block">
+      <div class="quiz-num">Quick Check 1</div>
+      <div class="quiz-q">What is the primary thing an LLC does for a nurse building an independent practice?</div>
+      <button class="quiz-opt" data-correct="false" onclick="yleAnswer(this)">It replaces the need for malpractice insurance.</button>
+      <button class="quiz-opt" data-correct="true" onclick="yleAnswer(this)">It separates your personal assets from your business liabilities, so business claims can't reach your home or personal savings.</button>
+      <button class="quiz-opt" data-correct="false" onclick="yleAnswer(this)">It upgrades your nursing license to a higher clinical credential.</button>
+      <div class="quiz-fb"></div>
+    </div>
+
+    <div class="quiz-block">
+      <div class="quiz-num">Quick Check 2</div>
+      <div class="quiz-q">According to "the one rule of this chapter," what must be done before you take your first 1099 client?</div>
+      <button class="quiz-opt" data-correct="false" onclick="yleAnswer(this)">Build a full website and order business cards.</button>
+      <button class="quiz-opt" data-correct="true" onclick="yleAnswer(this)">Complete your LLC formation and open your business bank account — everything else can be built in parallel.</button>
+      <button class="quiz-opt" data-correct="false" onclick="yleAnswer(this)">File your first quarterly tax payment with the IRS.</button>
+      <div class="quiz-fb"></div>
+    </div>
+
+    <div class="quiz-block">
+      <div class="quiz-num">Quick Check 3</div>
+      <div class="quiz-q">When is a Business Associate Agreement (BAA) required?</div>
+      <button class="quiz-opt" data-correct="false" onclick="yleAnswer(this)">Only when you hire a subcontractor.</button>
+      <button class="quiz-opt" data-correct="false" onclick="yleAnswer(this)">Only for clients in your home state.</button>
+      <button class="quiz-opt" data-correct="true" onclick="yleAnswer(this)">Any time your work involves protected health information (PHI) — and it must be signed before any access to that information begins.</button>
+      <div class="quiz-fb"></div>
+    </div>
+
+    <!-- SUMMARY -->
+    <div class="summary-box reveal">
+      <div class="summary-title">Chapter 3 — The Key Points</div>
+      <div class="summary-item"><div class="sum-bullet">1</div><div class="sum-text"><strong>Form your LLC before your first 1099 client.</strong> It separates your personal assets from your business liabilities and makes you a legitimate entity in the eyes of clients and the IRS.</div></div>
+      <div class="summary-item"><div class="sum-bullet">2</div><div class="sum-text"><strong>In Texas: $300 at sos.texas.gov.</strong> EIN from IRS.gov is free and instant. Bank account opens same day with Mercury or Relay. Total process: about two weeks.</div></div>
+      <div class="summary-item"><div class="sum-bullet">3</div><div class="sum-text"><strong>Never mix personal and business money.</strong> Not once. This is the foundation of clean finances and preserved LLC protection.</div></div>
+      <div class="summary-item"><div class="sum-bullet">4</div><div class="sum-text"><strong>Two contracts before every client:</strong> Independent Contractor Agreement for all engagements, and a BAA for any work involving PHI. No exceptions.</div></div>
+      <div class="summary-item"><div class="sum-bullet">5</div><div class="sum-text"><strong>Texas Franchise Tax is not scary.</strong> Most small LLCs owe nothing — file a "no tax due" report annually at the Texas Comptroller website. Free and takes 10 minutes.</div></div>
+      <div class="summary-item"><div class="sum-bullet">6</div><div class="sum-text"><strong>An LLC is not malpractice insurance.</strong> Both are required. Chapter 5 covers exactly what coverage you need and what it costs.</div></div>
+      <div class="summary-item"><div class="sum-bullet">7</div><div class="sum-text"><strong>The whole foundation takes two weeks and about $300 in Texas.</strong> That $300 is the most important business investment you will make. Do it this week.</div></div>
+    </div>
+
+    <!-- ACTION MISSION -->
+    <div class="action-mission">
+      <div class="am-lbl">Action Mission · Chapter 3</div>
+      <div class="am-title">Take the first irreversible step</div>
+      <div class="am-sub">Name the one formation step you will complete in the next 48 hours — checking your business name, designating a registered agent, or filing your Certificate. Write it and the day.</div>
+      <textarea class="am-area" data-key="action" placeholder="In the next 48 hours I will..." oninput="yleSave('action',this.value)"></textarea>
+    </div>
+
+    <!-- CTA -->
+    <div class="chapter-cta">
+      <div class="cta-pre">Complete the Open for Business Checklist before moving on</div>
+      <div class="cta-title">Continue to Chapter 4 — The 1099 Nurse</div>
+      <p class="cta-sub">Taxes, health insurance, retirement accounts, and exactly how much to set aside from every check — before you spend a dollar of it.</p>
+    </div>
+
+    <!-- REFLECTION JOURNAL -->
+    <div class="rj">
+      <div class="rj-lbl">Reflection Journal · Chapter 3</div>
+      <div class="rj-title">What has been stopping you from making it official — and is that reason still true?</div>
+      <textarea class="rj-area" data-key="reflection" placeholder="Write honestly. Was it cost, fear, or not knowing how? Now that you've seen the real numbers and steps, what changes?" oninput="yleSave('reflection',this.value)"></textarea>
+      <div class="rj-note">Your reflection saves automatically. Return to it once your LLC is filed and notice how it reads then.</div>
+    </div>
+
+    <div class="footer-credit">
+      Your License, Your Empire · Chapter 3 · Alexandra Desbas, MSN, RN · Nurse Empire Academy<br>
+      &copy; 2026 Nurse Empire Academy. All rights reserved. For enrolled students only.<br>
+      Legal note: This chapter provides general business education and is not legal advice. Consult a licensed attorney in your state for guidance specific to your situation. Filing fees and tax thresholds via state Secretary of State offices, the Texas Comptroller, and IRS.gov (2026).
+    </div>
+
+  </div><!-- /yle-body -->
+</div><!-- /yle -->
+
+<script>
+(function(){
+  var root = document.getElementById('yleRoot');
+  if(!root) return;
+  root.classList.add('yle-anim');
+
+  var revEls = root.querySelectorAll('.reveal');
+  function fillBars(){ root.querySelectorAll('.state-fill[data-w]').forEach(function(b,i){ setTimeout(function(){ b.style.width = b.getAttribute('data-w')+'%'; }, 120 + i*70); }); }
+  function revealAll(){
+    root.classList.add('yle-shown');
+    root.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('visible'); });
+    root.querySelectorAll('.ring-card,.step-dcard,.infra-card,.bank-card').forEach(function(c){ c.classList.add('animated'); });
+    fillBars();
+  }
+  if('IntersectionObserver' in window){
+    var ro = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('visible'); ro.unobserve(e.target); } });
+    },{threshold:0.12});
+    revEls.forEach(function(el){ ro.observe(el); });
+    setTimeout(revealAll, 1100);
+    window.addEventListener('scroll', revealAll, { once:true, passive:true });
+  } else { revealAll(); }
+
+  function stagger(sel,childSel,step,extra){
+    var sec = root.querySelector(sel);
+    if(!sec) return;
+    if('IntersectionObserver' in window){
+      var obs = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){ if(e.isIntersecting){
+          root.querySelectorAll(childSel).forEach(function(c,i){ setTimeout(function(){ c.classList.add('animated'); }, i*step); });
+          if(extra) extra();
+          obs.disconnect();
+        }});
+      },{threshold:0.2});
+      obs.observe(sec);
+    } else { root.querySelectorAll(childSel).forEach(function(c){ c.classList.add('animated'); }); }
+  }
+  stagger('.stat-rings','.ring-card',130);
+  stagger('.step-detail-grid','.step-dcard',80);
+  stagger('.infra-grid','.infra-card',120);
+  stagger('.bank-cards','.bank-card',110);
+  var sb = root.querySelector('.state-bars');
+  if(sb && 'IntersectionObserver' in window){
+    var sObs = new IntersectionObserver(function(entries){ entries.forEach(function(e){ if(e.isIntersecting){ fillBars(); sObs.disconnect(); } }); },{threshold:0.25});
+    sObs.observe(sb);
+  }
+
+  root.querySelectorAll('.toc-item').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      var t = document.getElementById(a.getAttribute('data-target'));
+      if(t){ var y = t.getBoundingClientRect().top + window.pageYOffset - 24; window.scrollTo({ top:y, behavior:'smooth' }); }
+    });
+  });
+
+  window.yleAnswer = function(btn){
+    var block = btn.closest('.quiz-block');
+    block.querySelectorAll('.quiz-opt').forEach(function(o){ o.disabled=true; o.classList.remove('correct','wrong'); });
+    var ok = btn.getAttribute('data-correct') === 'true';
+    btn.classList.add(ok ? 'correct' : 'wrong');
+    if(!ok){ var right = block.querySelector('.quiz-opt[data-correct="true"]'); if(right) right.classList.add('correct'); }
+    var fb = block.querySelector('.quiz-fb');
+    fb.className = 'quiz-fb show ' + (ok ? 'ok' : 'no');
+    fb.textContent = ok ? '\u2713 Correct — that is the protected-business answer.' : 'Not quite. Review the highlighted answer and connect it to the concept before moving on.';
+  };
+
+  window.yleInt = function(card,type){
+    root.querySelectorAll('.int-card').forEach(function(c){ c.classList.remove('selected'); });
+    card.classList.add('selected');
+    try{ localStorage.setItem('nea_ch3_intention', type); }catch(e){}
+  };
+
+  window.yleFlip = function(card){
+    var t = card.querySelector('.shift-thinking');
+    card.classList.toggle('flipped');
+    if(t) t.textContent = card.classList.contains('flipped') ? t.getAttribute('data-new') : t.getAttribute('data-old');
+    try{ var s=[]; root.querySelectorAll('.shift-c').forEach(function(c,i){ if(c.classList.contains('flipped')) s.push(i); }); localStorage.setItem('nea_ch3_shifts', JSON.stringify(s)); }catch(e){}
+  };
+
+  window.yleCheck = function(item){
+    item.classList.toggle('checked');
+    try{ var s=[]; root.querySelectorAll('.cl-item').forEach(function(c){ if(c.classList.contains('checked')) s.push(c.getAttribute('data-cl')); }); localStorage.setItem('nea_ch3_checklist', JSON.stringify(s)); }catch(e){}
+  };
+
+  window.yleSave = function(key,val){
+    try{ localStorage.setItem('nea_ch3_'+key, val); }catch(e){}
+    var n = document.getElementById('wbSaved');
+    if(n){ n.classList.add('show'); clearTimeout(n._t); n._t = setTimeout(function(){ n.classList.remove('show'); }, 1800); }
+  };
+
+  try{
+    root.querySelectorAll('[data-key]').forEach(function(el){ var v = localStorage.getItem('nea_ch3_'+el.getAttribute('data-key')); if(v) el.value = v; });
+    var intent = localStorage.getItem('nea_ch3_intention');
+    if(intent){ var ie = document.getElementById('int-'+intent); if(ie) ie.classList.add('selected'); }
+    var shifts = JSON.parse(localStorage.getItem('nea_ch3_shifts') || '[]');
+    root.querySelectorAll('.shift-c').forEach(function(c,i){ if(shifts.indexOf(i)!==-1){ c.classList.add('flipped'); var t=c.querySelector('.shift-thinking'); if(t) t.textContent=t.getAttribute('data-new'); } });
+    var checks = JSON.parse(localStorage.getItem('nea_ch3_checklist') || '[]');
+    root.querySelectorAll('.cl-item').forEach(function(c){ if(checks.indexOf(c.getAttribute('data-cl'))!==-1) c.classList.add('checked'); });
+  }catch(e){}
+})();
+</script>
+<!-- =========================== PASTE END =========================== -->
+
+</body>
+</html>
